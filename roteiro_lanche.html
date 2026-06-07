@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro — O Lanche</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --warm-white: #FAF7F2;
+    --amber: #C8882A;
+    --deep-amber: #8B5E1A;
+    --char: #1A1410;
+    --ink: #2E2318;
+    --smoke: #6B5A47;
+    --rust: #B84C22;
+    --gold: #D4A520;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--char);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 4rem 2rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200, 136, 42, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(184, 76, 34, 0.08) 0%, transparent 60%),
+      var(--char);
+    z-index: 0;
+  }
+
+  .hero-line-deco {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--amber), var(--gold), var(--amber), transparent);
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .tag::before, .tag::after {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--amber);
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--amber);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: var(--smoke);
+    margin-top: 1.5rem;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--smoke);
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 1;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    animation: pulse-down 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-down {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6) translateY(-5px); }
+    50% { opacity: 1; transform: scaleY(1) translateY(0); }
+  }
+
+  /* ── VIDEO SECTION ── */
+  .video-section {
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    background: linear-gradient(180deg, var(--char) 0%, #100E0B 100%);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    opacity: 0.7;
+  }
+
+  .video-frame {
+    width: min(820px, 100%);
+    position: relative;
+  }
+
+  .video-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid rgba(200, 136, 42, 0.25);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .video-frame::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(200, 136, 42, 0.08);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .video-frame video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: #0A0806;
+  }
+
+  .video-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--smoke);
+    text-align: center;
+    max-width: 500px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(200, 136, 42, 0.2); }
+  .divider-icon {
+    font-size: 1.2rem;
+    color: var(--amber);
+    opacity: 0.6;
+  }
+
+  /* ── ROTEIRO SECTION ── */
+  .roteiro-section {
+    padding: 6rem 2rem 8rem;
+    background: #100E0B;
+    position: relative;
+  }
+
+  .roteiro-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .roteiro-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .roteiro-header h2 span {
+    color: var(--amber);
+  }
+
+  .roteiro-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--smoke);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ── TAKES GRID ── */
+  .takes-container {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .take {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(200, 136, 42, 0.08);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .take.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .take:hover .take-number {
+    color: var(--amber);
+  }
+
+  .take:hover .take-bar {
+    width: 100%;
+    opacity: 0.15;
+  }
+
+  .take-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--amber);
+    opacity: 0;
+    transition: width 0.4s ease, opacity 0.4s ease;
+  }
+
+  .take-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--smoke);
+    text-align: right;
+    padding-top: 0.2rem;
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+
+  .take-number .num {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    color: rgba(200, 136, 42, 0.25);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .take-content {}
+
+  .take-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.6rem;
+    opacity: 0.8;
+  }
+
+  .take-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .take-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--smoke);
+    line-height: 1.65;
+  }
+
+  .take-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(200, 136, 42, 0.45);
+  }
+  .take-icon::before {
+    content: '▶';
+    font-size: 0.45rem;
+    color: var(--amber);
+    opacity: 0.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--char);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(200, 136, 42, 0.15);
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    opacity: 0.5;
+  }
+
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+    opacity: 0.9;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 1s ease both;
+  }
+  .tag { animation-delay: 0.1s; }
+  h1   { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.45s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .take {
+      grid-template-columns: 50px 1fr;
+      gap: 0 1.5rem;
+    }
+    .take-number .num { font-size: 1.6rem; }
+    .takes-container { padding: 0 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line-deco"></div>
+  <div class="hero-content">
+    <div class="tag">Roteiro Visual</div>
+    <h1>O<br><em>Lanche</em></h1>
+    <p class="hero-sub">Cada camada é um ato. Cada detalhe, uma cena. Um roteiro para contar a história de um lanche artesanal.</p>
+  </div>
+  <div class="scroll-hint">
+    <span>Explorar</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <div class="section-label">Resultado Final</div>
+  <div class="video-frame">
+    <video controls preload="metadata">
+      <source src="/mnt/user-data/uploads/1780844841454_a.mp4" type="video/mp4">
+      Seu navegador não suporta o elemento de vídeo.
+    </video>
+  </div>
+  <p class="video-caption">O lanche artesanal — gravado com atenção ao detalhe e às texturas que contam uma história.</p>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" style="padding: 3rem 2rem;">
+  <div class="divider-line"></div>
+  <div class="divider-icon">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ROTEIRO -->
+<section class="roteiro-section">
+  <div class="roteiro-header">
+    <div class="tag" style="margin-bottom: 1rem;">15 Takes</div>
+    <h2>Sequência de <span>Cenas</span></h2>
+    <p>Do pão limpo ao lanche completo — frame a frame.</p>
+  </div>
+
+  <div class="takes-container">
+
+    <div class="take">
+      <div class="take-number"><span class="num">01</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Abertura</div>
+        <div class="take-title">A bancada, o início</div>
+        <div class="take-desc">Take inicial revelando a superfície limpa e os ingredientes organizados ao redor — a promessa do que está por vir, apresentada com calma e precisão.</div>
+        <div class="take-icon">Plano aberto · Estático</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">02</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Construção</div>
+        <div class="take-title">O primeiro gesto</div>
+        <div class="take-desc">O primeiro ingrediente é posicionado sobre o pão com intenção — um gesto simples que marca o início da montagem e define o ritmo da cena.</div>
+        <div class="take-icon">Plano médio · Movimento suave</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">03</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Construção</div>
+        <div class="take-title">A segunda camada</div>
+        <div class="take-desc">O segundo ingrediente entra em cena de forma pausada — adicionado com cuidado para que a câmera registre cada detalhe da textura e da cor.</div>
+        <div class="take-icon">Plano próximo · Lento</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">04</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Composição</div>
+        <div class="take-title">O terceiro elemento entra em quadro</div>
+        <div class="take-desc">Vindo de fora do enquadramento, o terceiro ingrediente surge e é delicadamente posicionado — criando profundidade e ritmo visual na composição.</div>
+        <div class="take-icon">Plano médio · Movimento lateral</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">05</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Detalhamento</div>
+        <div class="take-title">Mais uma camada, com cuidado</div>
+        <div class="take-desc">Um novo ingrediente é adicionado com atenção total — cada gesto intencional, cada posicionamento pensado para revelar beleza na simplicidade.</div>
+        <div class="take-icon">Plano fechado · Estático</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">06</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Requinte</div>
+        <div class="take-title">O toque de finalização</div>
+        <div class="take-desc">Um detalhe especial é aplicado ao lanche — o acabamento que eleva o visual e revela o cuidado artesanal por trás de cada escolha.</div>
+        <div class="take-icon">Macro · Detalhe</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">07</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Volume</div>
+        <div class="take-title">Generosidade nas camadas</div>
+        <div class="take-desc">Mais um ingrediente é acrescentado para dar corpo e volume ao lanche — as camadas crescem, a narrativa visual se enriquece.</div>
+        <div class="take-icon">Plano médio · Ascendente</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">08</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Fechamento</div>
+        <div class="take-title">A parte superior do pão</div>
+        <div class="take-desc">A tampa do pão é posicionada com precisão — coroando o lanche e encerrando a fase de montagem com um gesto limpo e definitivo.</div>
+        <div class="take-icon">Plano médio · Descendente</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">09</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Expressão</div>
+        <div class="take-title">A pressão revela as camadas</div>
+        <div class="take-desc">Uma leve pressão sobre o lanche faz as camadas se destacarem visualmente — um gesto que comunica consistência, sabor e artesanalidade.</div>
+        <div class="take-icon">Plano próximo · Pressão</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">10</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Revelação</div>
+        <div class="take-title">A câmera circula ao redor</div>
+        <div class="take-desc">Em movimento suave e contínuo, a câmera contorna o lanche completo — apresentando-o de todos os ângulos, celebrando sua forma e presença.</div>
+        <div class="take-icon">360° · Traveling</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">11</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Acabamento</div>
+        <div class="take-title">O detalhe final</div>
+        <div class="take-desc">Um último acabamento é aplicado — o pequeno gesto que faz toda a diferença e deixa o lanche com a aparência de algo especialmente preparado.</div>
+        <div class="take-icon">Macro · Detalhe final</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">12</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Textura</div>
+        <div class="take-title">Plano fechado nas texturas</div>
+        <div class="take-desc">A câmera se aproxima ao máximo — revelando a riqueza visual das texturas, as cores dos ingredientes e o contraste que só o olho atento consegue capturar.</div>
+        <div class="take-icon">Macro · Ultra fechado</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">13</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Contexto</div>
+        <div class="take-title">O lanche completo em quadro</div>
+        <div class="take-desc">Abrindo o enquadramento, o lanche inteiro se revela ao espectador — uma visão panorâmica que exibe o resultado final da montagem em toda sua inteireza.</div>
+        <div class="take-icon">Plano aberto · Revelação</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take">
+      <div class="take-number"><span class="num">14</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Aproximação</div>
+        <div class="take-title">A câmera se move em direção ao lanche</div>
+        <div class="take-desc">Em um dolly lento e cinematográfico, a câmera avança em direção ao lanche pronto — criando tensão visual e antecipação no espectador.</div>
+        <div class="take-icon">Dolly in · Lento</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+    <div class="take" style="border-bottom: none;">
+      <div class="take-number"><span class="num">15</span>TAKE</div>
+      <div class="take-content">
+        <div class="take-label">Encerramento</div>
+        <div class="take-title">O espírito artesanal, em close</div>
+        <div class="take-desc">O take final — um close que concentra tudo: os detalhes que só a mão humana cria, a irregularidade bonita do artesanal, a história de um lanche que foi feito com cuidado.</div>
+        <div class="take-icon">Close · Encerramento</div>
+      </div>
+      <div class="take-bar"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" style="padding: 3rem 2rem; background: #100E0B;">
+  <div class="divider-line"></div>
+  <div class="divider-icon" style="font-size:0.8rem;">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">O Lanche</div>
+  <p>Roteiro Visual · 15 Takes · Produção Artesanal</p>
+</footer>
+
+<script>
+  // Intersection Observer for take animations
+  const takes = document.querySelectorAll('.take');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  takes.forEach(take => observer.observe(take));
+
+  // Hover bar effect
+  takes.forEach(take => {
+    take.addEventListener('mouseenter', () => {
+      take.querySelector('.take-bar').style.width = '100%';
+      take.querySelector('.take-bar').style.opacity = '0.15';
+    });
+    take.addEventListener('mouseleave', () => {
+      take.querySelector('.take-bar').style.width = '0';
+      take.querySelector('.take-bar').style.opacity = '0';
+    });
+  });
+</script>
+</body>
+</html>
